@@ -82,7 +82,7 @@ src/g4harness/          # Portable Python 3.11+ package (clock, projection, taxo
 agents/                 # 5 declarative Gemma 4 agent bundles (s01, s02, s03/P2, s04/X1, s08/p2t2)
 data/experiments.json   # Single-source audited ledger across 14,294 evaluation units and 7 LB runs
 scripts/                # Deterministic Matplotlib telemetry chart generator
-tests/                  # 33 deterministic pytest checks (0 skipped, no GPU required)
+tests/                  # 36 deterministic pytest checks (0 skipped, no GPU required)
 docs/                   # System architecture deep dive (architecture.md) and embedded PNG figures
 ```
 

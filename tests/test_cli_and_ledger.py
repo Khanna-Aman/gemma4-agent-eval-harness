@@ -44,6 +44,54 @@ def test_cli_validate_summary_and_project(
     assert proj_out["n_tasks"] == 3
 
 
+def test_cli_taxonomy_and_factorial_end_to_end(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    units_csv = tmp_path / "units.csv"
+    units_csv.write_text(
+        "task_id,resolved,agent_error,stop_reason,gold_opened,gold_any_in_patch,"
+        "gold_edit_failures,budget_refusals,budget_calls_used,first_gold_edit_call,"
+        "gold_files,patch_files,p2_failure_class,req_not_passed,req_missing,other_failed_nodes\n"
+        "t1,1,,,1,1,0,0,8,4,pkg/a.py,pkg/a.py,,0,0,0\n"
+        "t2,0,,,0,0,0,0,12,,pkg/b.py,,,0,0,0\n",
+        encoding="utf-8",
+    )
+    assert main(["taxonomy", str(units_csv)]) == 0
+    tax_out = json.loads(capsys.readouterr().out)
+    assert tax_out["n_units"] == 2
+    assert tax_out["categories"]["loc_miss"]["count"] == 1
+
+    fac_csv = tmp_path / "fac.csv"
+    fac_csv.write_text(
+        "campaign,item,replicate,task_id,p2_present,resolved,projected_task_s\n"
+        "c,ctrl,1,t1,1,0,200\n"
+        "c,ctrl,1,t2,1,0,200\n"
+        "c,arm_a,1,t1,1,1,230\n"
+        "c,arm_a,1,t2,1,1,230\n",
+        encoding="utf-8",
+    )
+    spec_path = tmp_path / "spec.json"
+    spec_path.write_text(
+        json.dumps(
+            {
+                "name": "cli_1factor",
+                "factors": ["a"],
+                "control": {"units": str(fac_csv), "item": "ctrl"},
+                "arms": {"arm_a": {"units": str(fac_csv), "item": "arm_a", "on": ["a"]}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert main(["factorial", str(spec_path), "--boot", "100"]) == 0
+    fac_json = json.loads(capsys.readouterr().out)
+    assert fac_json["effects"]["a"]["rate"]["mean"] == pytest.approx(1.0)
+
+    assert main(["factorial", str(spec_path), "--boot", "100", "--format", "markdown"]) == 0
+    fac_md = capsys.readouterr().out
+    assert "# Factorial analysis: cli_1factor" in fac_md
+
+
 def test_experiment_ledger_internal_consistency() -> None:
     ledger = json.loads((REPO_ROOT / "data" / "experiments.json").read_text(encoding="utf-8"))
     tax = ledger["failure_taxonomy_bf5_31b"]
