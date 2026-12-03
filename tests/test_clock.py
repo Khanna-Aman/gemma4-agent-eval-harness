@@ -114,3 +114,35 @@ def test_asyncio_timeout_cancels_when_charge_crosses_virtual_deadline() -> None:
     assert snap["agent_virtual_s"] == pytest.approx(10.0)
     assert snap["clamped_by_s"] == pytest.approx(7.0)
     assert abs(float(snap["decomposition_residual_s"])) < 1e-9
+
+
+def test_before_call_refusal_mid_call_stop_and_unmatched_end() -> None:
+    async def run_before_call() -> dict[str, object]:
+        ft = FakeTime(0.0)
+        clk = ScorerClock(time_fn=ft)
+        clk.start()
+        try:
+            async with clk.new_timeout(5.0):
+                ft.advance(6.0)
+                refused = clk.call_begin()
+                assert refused is True
+                await asyncio.sleep(0)
+        except TimeoutError:
+            clk.stop()
+        return clk.snapshot()
+
+    snap = asyncio.run(run_before_call())
+    assert snap["cancelled_at"] == "before_call"
+    assert snap["timeout_expired"] is True
+
+    ft = FakeTime(20.0)
+    clk = ScorerClock(time_fn=ft)
+    clk.start()
+    assert clk.call_end(1.0) is False  # unmatched call_end logged safely
+    ft.advance(3.0)
+    assert clk.call_begin() is False
+    ft.advance(2.0)
+    clk.stop()  # stopped while call is still in flight
+    assert clk.final_virtual == pytest.approx(3.0)
+    assert clk.real_in_calls_s == pytest.approx(2.0)
+    assert abs(clk.decomposition_residual()) < 1e-9

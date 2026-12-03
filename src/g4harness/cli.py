@@ -16,6 +16,16 @@ from g4harness.validator import validate_bundle
 DEFAULT_LEDGER = Path(__file__).resolve().parents[2] / "data" / "experiments.json"
 
 
+def _resolve_default_ledger() -> Path:
+    """Locate data/experiments.json for both editable and wheel-installed invocations."""
+    if DEFAULT_LEDGER.is_file():
+        return DEFAULT_LEDGER
+    cwd_candidate = Path.cwd() / "data" / "experiments.json"
+    if cwd_candidate.is_file():
+        return cwd_candidate
+    raise FileNotFoundError("Could not find data/experiments.json. Pass --ledger <path> explicitly.")
+
+
 def _cmd_validate(args: argparse.Namespace) -> int:
     report = validate_bundle(args.target)
     print(json.dumps(report.to_dict(), indent=2, default=str))
@@ -59,7 +69,7 @@ def _cmd_factorial(args: argparse.Namespace) -> int:
 
 
 def _cmd_summary(args: argparse.Namespace) -> int:
-    ledger_path = Path(args.ledger) if args.ledger else DEFAULT_LEDGER
+    ledger_path = Path(args.ledger) if args.ledger else _resolve_default_ledger()
     data = json.loads(ledger_path.read_text(encoding="utf-8"))
     meta = data["competition"]
     print(f"Competition: {meta['name']} (ended {meta['deadline_utc']})")

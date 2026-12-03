@@ -116,3 +116,15 @@ def test_catches_bad_budget_and_non_kebab_skill(tmp_path: Path) -> None:
     assert rep.checks["4_skill_names"].passed is False
     assert rep.checks["6_no_array_arg_tools"].passed is False
     assert rep.checks["8_eval_config"].passed is False
+
+
+def test_missing_target_and_missing_included_sampling_config(tmp_path: Path) -> None:
+    missing_rep = validate_bundle(tmp_path / "does_not_exist")
+    assert missing_rep.passed is False
+    assert missing_rep.checks["3_files"].passed is False
+
+    b = _make_valid_bundle(tmp_path / "missing_include")
+    (b / "configs/sampling.yaml").unlink()
+    rep = validate_bundle(b)
+    assert rep.passed is False
+    assert rep.checks["9_generation"].passed is False

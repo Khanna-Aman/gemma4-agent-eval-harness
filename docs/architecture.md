@@ -8,13 +8,13 @@ This document explains the evaluation harness architecture built to iterate on *
 
 ```mermaid
 flowchart LR
-    B["Declarative Agent Bundle\n(agent.yaml, eval_config, prompt)"] --> V["Static Guard\n(g4harness.validator: 9 checks)"]
-    V --> S["Offline Sandbox & vLLM 0.19.1\n(Apptainer + clean-venv hooks)"]
-    S --> C["Virtual 4xL4 Scorer Clock\n(g4harness.clock + projection)"]
-    C --> T["ATIF Trace & Tool Logs\n(calls, tokens, compactions, patches)"]
-    T --> X["11-Class Failure Taxonomy\n(g4harness.taxonomy)"]
-    T --> F["Paired Factorial Engine\n(g4harness.factorial)"]
-    C --> G["12-Hour Run Gate\n(central <= 10.0h, P > 12h)"]
+    B["Declarative Agent Bundle (YAML + prompt)"] --> V["Static Guard (9 checks)"]
+    V --> S["Offline Sandbox + vLLM 0.19.1"]
+    S --> C["Virtual 4xL4 Scorer Clock"]
+    C --> T["ATIF Traces + Tool Logs"]
+    T --> X["11-Class Failure Taxonomy"]
+    T --> F["Paired Factorial Engine"]
+    C --> G["12-Hour Run Gate (<= 10.0h)"]
 ```
 
 ### Why a Scorer-Faithful Harness Was Necessary

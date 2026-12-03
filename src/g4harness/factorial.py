@@ -233,9 +233,7 @@ def analyse(spec: dict[str, Any], boot: int = 2000, seed: int = 20261120) -> dic
     strata = load_strata(sdef["file"]) if sdef is not None else None
     post = sdef is not None and sdef.get("weights", "panel") == "post"
     if sdef is not None and sdef.get("weights", "panel") not in ("panel", "post"):
-        raise ValueError(
-            f"invalid strata weights {sdef.get('weights')!r} (expected 'panel' or 'post')"
-        )
+        raise ValueError(f"invalid strata weights {sdef.get('weights')!r} (expected 'panel' or 'post')")
     subsets: dict[str, dict[str, Any]] = spec.get("subsets") or {}
     if subsets and strata is None:
         raise ValueError("subsets require spec['strata']")
