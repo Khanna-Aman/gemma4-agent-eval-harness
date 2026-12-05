@@ -6,7 +6,7 @@
 
 Scorer-faithful evaluation harness, virtual 4xL4 clock, 11-class failure taxonomy, paired factorial analyzer, and pre-submission static guard built for the completed **Google Gemma 4 Developer Agent** Kaggle competition (ended 2 Dec 2026 UTC).
 
-> **Honest Competition Context:** Final score was **0.15 Public / 0.15 Private** (selected picks `s01` + `s03`; `s08` also scored `0.15 / 0.15`), well behind the top of the leaderboard (`0.22-0.34`). This repository is published as an AI/ML systems engineering case study documenting the evaluation infrastructure, trace diagnostics, and **14,294 paired evaluation units** across four experimental rounds, including negative results on prompt rewrites, heredoc editing, SVD adapters, and LoRA fine-tuning.
+> **Honest Competition Context:** Final score was **0.15 Public / 0.15 Private**, finalized at **Private #2,402 / 7,142** (top 33.6%, up 1,938 places from Public #4,340 / 7,142; selected picks `s01` + `s03`; `s08` also scored `0.15 / 0.15`), well behind the top of the leaderboard (`0.22-0.34`, bronze cutoff `#714` in the `0.17` tie block). This repository is published as an AI/ML systems engineering case study documenting the evaluation infrastructure, trace diagnostics, and **14,294 paired evaluation units** across four experimental rounds, including negative results on prompt rewrites, heredoc editing, SVD adapters, and LoRA fine-tuning.
 
 ---
 
