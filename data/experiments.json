@@ -7,8 +7,11 @@
     "final_picks": "s01 (Budget-Fit V5 T=1.0) + s03 (Round-2 P2)",
     "final_public_lb": 0.15,
     "final_private_lb": 0.15,
+    "finalized_date_utc": "2026-12-05",
+    "final_public_rank": "4340 / 7142 (0.15; 89 teams removed at finalization)",
+    "final_private_rank": "2402 / 7142 (0.15, top 33.6%, up 1938 spots; gold 0.20+, silver/bronze #357/#714 in 0.17 tie block)",
     "public_rank_pre_close": "4406 / 7231 (0.15; gold 0.22, bronze inside 0.20 tie block)",
-    "private_top_reference": "0.34 (#1), 0.22 (#2-#4), 0.20 (#5-#10)",
+    "private_top_reference": "0.34 (#1), 0.22 (#2-#4), 0.20 (#5-#41)",
     "single_draw_sd_tasks": 1.6,
     "dev_to_board_factor": 0.458
   },
